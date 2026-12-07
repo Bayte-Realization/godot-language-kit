@@ -161,16 +161,19 @@ in for a task, with a managed reference and a backend that can be switched off.
 
 | Language | Candidates | What cannot be promised without measuring |
 | --- | --- | --- |
-| Rust | Only exceptional, complex tasks with measured benefit and a small isolated boundary | Rust as an everyday language of the project, or a gain from one native call per province |
+| Rust | Dense numeric kernels with a measured benefit behind a small, versioned ABI and a C# fallback | A gain from one native call per province, or from code that allocates across the boundary |
 | Nim | Numeric buffers, converting regional data, offline generation | The full 4.8 API and no GC or allocator cost |
 | Odin | Raster and overlay kernels, dense graphics buffers, preprocessing | A ready high-level toolkit, which upstream does not provide yet |
 | F# | Pure rules, eligibility, economic and diplomatic assessments, validation | Automatic speed-up over C#: it is the same .NET and JIT |
 | Luau | Events, decisions, mod formulas through a small capability API | Safety of arbitrary libraries and of frequent host calls |
 | Kotlin | Content validators, complex tools, using JVM libraries | Cheap startup, RAM or JNI; the JVM is not needed in every daily tick |
 
-The author's rule: **Rust does not become an everyday language of the project**. A
-strict compiler is not runtime instability; the real risks are FFI, ownership, platform
-builds and maintenance, and the measured benefit has to justify them.
+Until 29 October 2026 the author's rule was that Rust would not become an everyday language
+of the project. The rule was lifted then: Deal or Force now ships a native kernel library in
+Rust (`dof_kernels`: combat, diplomacy, distances, markets, politics, the province graph,
+raster baking) with a C# fallback for every kernel. What stays true is that a strict compiler
+is not runtime instability; the real costs are FFI, ownership, platform builds (every
+Android ABI) and maintenance, and each kernel has to earn them by a measured benefit.
 
 The first real batch experiment is done: ownership connectivity in Rust and Odin, one
 ABI and a C# reference, 35 295 provinces plus small and stress inputs. Both matched the
