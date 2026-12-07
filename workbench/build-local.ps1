@@ -1,7 +1,8 @@
 param(
     [ValidateSet('rust','zig','go')][string[]]$Languages=@('rust','zig','go'),
-    [string]$EngineDirectory='C:/GodotEngineNet 4.8-Beta3',
+    [string]$EngineDirectory,
     [string]$ArtifactDirectory,
+    [string]$WindowsSdkDirectory='C:/Program Files (x86)/Windows Kits/10',
     [switch]$Probe
 )
 $ErrorActionPreference='Stop'
@@ -32,7 +33,7 @@ foreach($language in ($Languages | Select-Object -Unique)){
                 $vs=& $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
                 if(-not $vs){throw 'MSVC C++ tools missing.'}
                 $msvc=Get-ChildItem (Join-Path $vs 'VC/Tools/MSVC') -Directory | Sort-Object {[version]$_.Name} -Descending | Select-Object -First 1
-                $sdk=Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/Lib' -Directory | Where-Object {Test-Path (Join-Path $_.FullName 'um/x64/kernel32.lib')} | Sort-Object {[version]$_.Name} -Descending | Select-Object -First 1
+                $sdk=Get-ChildItem (Join-Path $WindowsSdkDirectory 'Lib') -Directory | Where-Object {Test-Path (Join-Path $_.FullName 'um/x64/kernel32.lib')} | Sort-Object {[version]$_.Name} -Descending | Select-Object -First 1
                 if(-not $sdk){throw 'Windows SDK missing.'}
                 $link=Join-Path $msvc.FullName 'bin/Hostx64/x64/link.exe'
                 $env:CARGO_HOME=$cargoRoot; $env:RUSTUP_HOME=Join-Path $tools 'rust/rustup'; $env:RUSTUP_TOOLCHAIN='1.99.1'

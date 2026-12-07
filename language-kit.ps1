@@ -1,6 +1,6 @@
 param(
     [ValidateSet('Doctor', 'Fetch', 'Build', 'Probe', 'InstallKit')][string]$Action = 'Doctor',
-    [string]$EngineDirectory = 'C:/GodotEngineNet 4.8-Beta3',
+    [string]$EngineDirectory,
     # The six reviewed languages. zig, go, python, lua and sandbox are opt-in: ask for them by
     # name (`-Languages zig`) even though their pins and recipes ship in this kit.
     [string[]]$Languages = @('luau', 'fsharp', 'nim', 'odin', 'rust', 'kotlin'),

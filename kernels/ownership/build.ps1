@@ -8,9 +8,11 @@ param(
     [string]$WindowsSdkDirectory = 'C:/Program Files (x86)/Windows Kits/10'
 )
 $ErrorActionPreference = 'Stop'
-$repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../../..')).Path
-$privateTools = Join-Path $repo '.fennara/languages/native/toolchains'
-if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repo '.fennara/languages/ownership-kernel' }
+# Defaults stay inside the kit's ignored .cache/: the portable toolchains of
+# workbench/install-portable-toolchains.ps1 and a scratch output folder.
+$kit = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+$privateTools = Join-Path $kit '.cache/toolchains/rust'
+if (-not $OutputDirectory) { $OutputDirectory = Join-Path $kit '.cache/kernels/ownership-kernel' }
 if (-not $CargoDirectory) { $CargoDirectory = Join-Path $privateTools 'cargo' }
 if (-not $RustupDirectory) { $RustupDirectory = Join-Path $privateTools 'rustup' }
 if (-not $CargoExecutable) { $CargoExecutable = Join-Path $CargoDirectory 'bin/cargo.exe' }

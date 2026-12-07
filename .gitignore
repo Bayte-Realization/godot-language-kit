@@ -1,10 +1,32 @@
+# Everything the scripts download or build stays out of Git: pinned upstream checkouts,
+# portable toolchains, built addons, probe projects and logs go to .cache/ by default.
 .cache/
 artifacts/
 projects/
+tmp/
 *.local.json
+
+# Build outputs of the adapters, kernels and templates.
 **/bin/
 **/obj/
 **/.gradle/
 **/build/
 **/target/
 **/.godot/
+**/zig-out/
+**/.zig-cache/
+
+# Binaries and archives are built or downloaded by the scripts, never committed.
+*.dll
+*.so
+*.dylib
+*.exe
+*.pdb
+*.lib
+*.exp
+*.jar
+*.pck
+*.elf
+*.zip
+*.7z
+*.tpz

@@ -1,7 +1,8 @@
 # Языки в Godot 4.8 Beta3
 
-Это установленный LanguageKit. Основная папка:
-`C:\GodotEngineNet 4.8-Beta3\LanguageKit`.
+Это установленный LanguageKit на машине автора. Основная папка:
+`C:\GodotEngineNet 4.8-Beta3\LanguageKit`. Как начать на своей машине, рассказано в
+[README.ru.md](README.ru.md).
 
 Результат 16 ноября ([отчёт](reports/beta3-2026-11-16.md)): на Beta3 пересобраны и прошли
 свою пробу Rust, Luau (и вариант для модов игры с `.lua`), Zig, Go, Lua, Odin, Sandbox и F#.

@@ -4,9 +4,11 @@ param(
     [string]$OdinExecutable
 )
 $ErrorActionPreference = 'Stop'
-$repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../../../..')).Path
-if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repo '.fennara/languages/ownership-odin/release' }
-if (-not $OdinExecutable) { $OdinExecutable = Join-Path $repo '.fennara/languages/native/toolchains/odin/dist/odin.exe' }
+# Defaults stay inside the kit's ignored .cache/: the portable toolchains of
+# workbench/install-portable-toolchains.ps1 and a scratch output folder.
+$kit = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../..')).Path
+if (-not $OutputDirectory) { $OutputDirectory = Join-Path $kit '.cache/kernels/ownership-odin/release' }
+if (-not $OdinExecutable) { $OdinExecutable = Join-Path $kit '.cache/toolchains/odin-dev-2026-10/dist/odin.exe' }
 $OdinExecutable = (Resolve-Path -LiteralPath $OdinExecutable).Path
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null

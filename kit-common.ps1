@@ -35,9 +35,21 @@ function Read-KitLock {
     return $data
 }
 
+function Resolve-KitEngineDirectory {
+    # Order: an explicit -EngineDirectory, then the GODOT_LANGUAGE_KIT_ENGINE environment
+    # variable, then engine.directory in sources.lock.json (the folder the evidence was
+    # recorded in on the author's machine, C:/GodotEngineNet 4.8-Beta3).
+    param([string]$EngineDirectory, [string]$KitRoot = $PSScriptRoot)
+    if ($EngineDirectory) { return $EngineDirectory }
+    if ($env:GODOT_LANGUAGE_KIT_ENGINE) { return $env:GODOT_LANGUAGE_KIT_ENGINE }
+    $locked = (Read-KitLock $KitRoot).engine.directory
+    if ($locked -and (Test-Path -LiteralPath $locked)) { return $locked }
+    throw "No Godot .NET engine directory: pass -EngineDirectory or set GODOT_LANGUAGE_KIT_ENGINE (the folder with the *mono*console.exe). The lock's default '$locked' does not exist here."
+}
+
 function Get-KitEngine {
-    param([Parameter(Mandatory)][string]$EngineDirectory)
-    $directory = (Resolve-Path -LiteralPath $EngineDirectory).Path
+    param([string]$EngineDirectory)
+    $directory = (Resolve-Path -LiteralPath (Resolve-KitEngineDirectory $EngineDirectory)).Path
     $matches = @(Get-ChildItem -LiteralPath $directory -File -Filter '*mono*console.exe')
     if ($matches.Count -ne 1) { throw 'Select one .NET Godot installation containing exactly one mono console executable.' }
     $exe = $matches[0].FullName
@@ -90,7 +102,7 @@ function Get-KitSource {
 
 function Get-KitSourceFiles {
     param([Parameter(Mandatory)][string]$Root)
-    $excluded = @('.git', '.cache', 'artifacts', 'upstream', 'projects', 'bin', 'obj', '.gradle', '.godot', 'target', 'build')
+    $excluded = @('.git', '.cache', 'tmp', 'artifacts', 'upstream', 'projects', 'bin', 'obj', '.gradle', '.godot', 'target', 'build')
     foreach ($item in Get-ChildItem -LiteralPath $Root -Force) {
         if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Kit source contains a reparse point: $($item.FullName)" }
         if ($item.PSIsContainer) {

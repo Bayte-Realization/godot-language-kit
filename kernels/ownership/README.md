@@ -1,5 +1,11 @@
 # Ownership graph kernel experiment
 
+> **Deal or Force example.** This kernel computes a step of that game's campaign map. The
+> Rust and Odin builds and their ABI tests run from this repository alone; the C# timing
+> host `Tools/OwnershipKernelBench` and the real map data live in the
+> [Deal or Force repository](https://github.com/Bayte-Realization/deal-or-force).
+> Nothing else in this kit depends on it.
+
 This dependency-free Rust `cdylib` labels all same-owner land floods in a CSR graph
 in one call. It has no Godot bindings, campaign state, retained pointers, global
 cache, or output allocation. The caller's member output doubles as the BFS queue.
@@ -86,11 +92,11 @@ the managed backend. Native code is trusted in-process code, not a sandbox.
 From the repository root:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File Tools/GodotLanguages/kernels/ownership/build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File kernels/ownership/build.ps1
 ```
 
 The default private Cargo is
-`.fennara/languages/native/toolchains/cargo/bin/cargo.exe`; private CARGO_HOME and
+`.cache/toolchains/rust/cargo/bin/cargo.exe`; private CARGO_HOME and
 RUSTUP_HOME point to its sibling `cargo` and `rustup` directories. MSVC x64 tools
 are discovered with vswhere and the newest complete installed Windows SDK is
 selected. All environment overrides last only for the recipe process and are
@@ -100,7 +106,7 @@ existing installation. The verified private toolchain's exact version is emitted
 by Cargo. A recent stable Rust toolchain supporting Cargo.lock v4 is required.
 
 The recipe runs release-mode Rust tests, then builds the release DLL, both offline
-and locked. Output stays under `.fennara/languages/ownership-kernel/target` by
+and locked. Output stays under `.cache/kernels/ownership-kernel/target` by
 default; `-OutputDirectory` selects another scratch directory. It prints
 `NATIVE_KERNEL_DLL=<absolute path>` and the artifact SHA-256. It does not copy the
 DLL to the engine, load it into a live editor, or install a game addon.
@@ -108,9 +114,9 @@ DLL to the engine, load it into a live editor, or install a game addon.
 An analogous Unix command is provided for portability work; Unix is not tested:
 
 ```sh
-cargo test --release --locked --offline --manifest-path Tools/GodotLanguages/kernels/ownership/Cargo.toml --target-dir .fennara/languages/ownership-kernel/target
-cargo build --release --locked --offline --manifest-path Tools/GodotLanguages/kernels/ownership/Cargo.toml --target-dir .fennara/languages/ownership-kernel/target
-# Linux artifact: .fennara/languages/ownership-kernel/target/release/libdof_graph_kernel.so
+cargo test --release --locked --offline --manifest-path kernels/ownership/Cargo.toml --target-dir .cache/kernels/ownership-kernel/target
+cargo build --release --locked --offline --manifest-path kernels/ownership/Cargo.toml --target-dir .cache/kernels/ownership-kernel/target
+# Linux artifact: .cache/kernels/ownership-kernel/target/release/libdof_graph_kernel.so
 ```
 
 Rust tests cover exact BFS/member order, sparse ownership, exclusions, directed

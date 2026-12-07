@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Tools-only F# assault eligibility experiment
 
+> **Deal or Force example.** The harness compiles that game's simulation sources and cannot
+> run from this repository alone: pass the root of a
+> [Deal or Force](https://github.com/Bayte-Realization/deal-or-force) checkout as
+> `-p:DealOrForceRoot=<path>`. The result below was recorded on 16 October 2026 against the
+> game sources of that day. The game has changed since (its assault rules later moved to an F#
+> library in `Scripts/Rules`), so a current checkout may no longer build with this harness.
+
 This is an optional pure-rules readability experiment, not a game backend or a performance claim.
 The original C# `AssaultReadiness.Assess` remains authoritative. No production project references
 this folder, and no DLL is installed into the game.
@@ -17,11 +24,12 @@ values, nonfinite floors use the existing defaults, zero disables a floor, compa
 equality, and recovery subtracts widened int64 values before saturation. Every result field is
 compared; float fields must match bit for bit, including signed zero behavior.
 
-From the repository root, with a .NET SDK providing F# and a .NET 8 runtime installed
+From the root of this repository, with a .NET SDK providing F# and a .NET 8 runtime installed
 (tested SDK 10.0.402; other SDK versions have not been exercised here):
 
 ```powershell
-dotnet run -c Release --project Tools/GodotLanguages/experiments/assault-rules/Harness/AssaultRulesHarness.csproj
+dotnet run -c Release --project experiments/assault-rules/Harness/AssaultRulesHarness.csproj `
+    -p:DealOrForceRoot=<path to a Deal or Force checkout>
 ```
 
 All generated `bin/` and `obj/` files stay below this experiment and are ignored. Package restore

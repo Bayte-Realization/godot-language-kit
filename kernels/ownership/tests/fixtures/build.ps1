@@ -6,12 +6,14 @@ param(
     [string]$WindowsSdkDirectory = 'C:/Program Files (x86)/Windows Kits/10'
 )
 $ErrorActionPreference = 'Stop'
-$repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../../../../..')).Path
-$privateTools = Join-Path $repo '.fennara/languages/native/toolchains'
+# Defaults stay inside the kit's ignored .cache/: the portable toolchains of
+# workbench/install-portable-toolchains.ps1 and a scratch output folder.
+$kit = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../../..')).Path
+$privateTools = Join-Path $kit '.cache/toolchains/rust'
 $cargoDirectory = (Resolve-Path -LiteralPath (Join-Path $privateTools 'cargo')).Path
 $rustupDirectory = (Resolve-Path -LiteralPath (Join-Path $privateTools 'rustup')).Path
 $cargo = (Resolve-Path -LiteralPath (Join-Path $cargoDirectory 'bin/cargo.exe')).Path
-if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repo '.fennara/languages/ownership-kernel-fixtures' }
+if (-not $OutputDirectory) { $OutputDirectory = Join-Path $kit '.cache/kernels/ownership-kernel-fixtures' }
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'Fixture recipe currently targets Windows x64/MSVC.' }
 if (-not $VisualStudioDirectory) {

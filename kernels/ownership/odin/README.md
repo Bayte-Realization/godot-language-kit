@@ -23,13 +23,13 @@ checks remain enabled. This library is trusted in-process code, not a sandbox.
 From the repository root, build with the existing private compiler:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File Tools/GodotLanguages/kernels/ownership/odin/build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File kernels/ownership/odin/build.ps1
 ```
 
 The default compiler is
-`.fennara/languages/native/toolchains/odin/dist/odin.exe`; `-OdinExecutable` selects
+`.cache/toolchains/odin-dev-2026-10/dist/odin.exe`; `-OdinExecutable` selects
 an existing compiler elsewhere. The Windows x64 speed build emits
-`.fennara/languages/ownership-odin/release/dof_graph_kernel.dll` and prints its
+`.cache/kernels/ownership-odin/release/dof_graph_kernel.dll` and prints its
 absolute directory and hash. `-OutputDirectory` selects another scratch folder.
 It does not overwrite the Rust artifact, install an addon, modify global
 environment variables, or load a live editor. The recipe can use a provided Unix
@@ -40,7 +40,8 @@ malformed CSR/water, null/unaligned/overflowing pointers, input/output and outpu
 aliases, count budgets, undersized buffers, and a null empty neighbor buffer.
 Rejected calls must leave outputs untouched. These run independently of Godot.
 
-The same managed host must validate every backend, without a production hook:
+The same managed host must validate every backend, without a production hook. It is part
+of the Deal or Force repository, so these commands run from a checkout of the game:
 
 ```powershell
 dotnet run -c Release --project Tools/OwnershipKernelBench -- --self-test --native C:/absolute/ownership-odin/release
@@ -82,6 +83,6 @@ This kernel is slower at the median on all three workloads. Keep the experiment
 in tools; these results do not justify activating Odin in the campaign. The
 actual-map p95 difference alone does not establish a simulation-wide gain.
 
-Logs are private scratch under `.fennara/languages/ownership-odin/map-51.log` and
+Logs are private scratch under `.cache/kernels/ownership-odin/map-51.log` and
 `synthetic-25.log`. The verified DLL SHA-256 is
 `40A359D2E00890051FBEBE61CAC7D7994D1A3F6AC256CC199AF4FD01F3A21068`.

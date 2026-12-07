@@ -1,6 +1,6 @@
 param(
     [ValidateSet('rust','zig','go')][string]$Language='rust',
-    [string]$EngineDirectory='C:/GodotEngineNet 4.8-Beta3'
+    [string]$EngineDirectory
 )
 $ErrorActionPreference='Stop'
 $kit=Split-Path -Parent $PSScriptRoot

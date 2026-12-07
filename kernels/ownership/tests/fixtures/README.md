@@ -6,12 +6,12 @@ test` do not build it. A build without exactly one fixture feature fails. These
 libraries must never be installed or activated for gameplay.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File Tools/GodotLanguages/kernels/ownership/tests/fixtures/build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File kernels/ownership/tests/fixtures/build.ps1
 ```
 
 The recipe uses the same existing private Cargo/MSVC toolchain as the production
 recipe, with process-only environment changes. Each feature builds in a separate
-scratch directory under `.fennara/languages/ownership-kernel-fixtures`; it prints
+scratch directory under `.cache/kernels/ownership-kernel-fixtures`; it prints
 the three absolute directories to pass explicitly to test loader instances.
 Use `-Case abi2`, `-Case status3`, or `-Case malformed` to build only one.
 

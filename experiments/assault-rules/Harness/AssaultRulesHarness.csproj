@@ -7,13 +7,23 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseSharedCompilation>false</UseSharedCompilation>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <!-- Deal or Force example: the root of a game checkout, passed as -p:DealOrForceRoot=<path>
+         or the DealOrForceRoot environment variable. -->
+    <DofRoot Condition="'$(DealOrForceRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(DealOrForceRoot)'))</DofRoot>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Rules/AssaultRules.fsproj" />
-    <!-- Actual game sources, as in ArmyInteractionTests; never a copied C# assessor. -->
-    <Compile Include="../../../../Scripts/Simulation/**/*.cs" />
-    <Compile Include="../../../../Scripts/Modding/ModContracts.cs" />
-    <Compile Include="../../../../Scripts/Modding/ModOperations.cs" />
   </ItemGroup>
-  <Import Project="../../../../Scripts/Simulation/StructuredData.Dependencies.props" />
+  <ItemGroup Condition="'$(DofRoot)' != ''">
+    <!-- Actual game sources, as in ArmyInteractionTests; never a copied C# assessor. -->
+    <Compile Include="$(DofRoot)Scripts/Simulation/**/*.cs" />
+    <Compile Include="$(DofRoot)Scripts/Modding/ModContracts.cs" />
+    <Compile Include="$(DofRoot)Scripts/Modding/ModOperations.cs" />
+  </ItemGroup>
+  <Import Project="$(DofRoot)Scripts/Simulation/StructuredData.Dependencies.props"
+          Condition="'$(DofRoot)' != '' and Exists('$(DofRoot)Scripts/Simulation/StructuredData.Dependencies.props')" />
+  <Target Name="RequireDealOrForceRoot" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(DofRoot)' == '' or !Exists('$(DofRoot)Scripts/Simulation')"
+           Text="This harness compiles the Deal or Force simulation sources. Pass -p:DealOrForceRoot=&lt;path to a game checkout&gt;." />
+  </Target>
 </Project>

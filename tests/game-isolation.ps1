@@ -1,4 +1,7 @@
-param([string]$GameRoot = (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
+# Deal or Force only: checks that the game's .csproj, with this kit copied to <game>/LanguageKit,
+# compiles none of the kit's examples. Pass the game checkout root or set DEAL_OR_FORCE_ROOT.
+param([string]$GameRoot = $env:DEAL_OR_FORCE_ROOT)
+if (-not $GameRoot) { throw 'Pass -GameRoot <Deal or Force checkout> or set DEAL_OR_FORCE_ROOT.' }
 $ErrorActionPreference = 'Stop'
 $project = Join-Path $GameRoot 'DealOrForce.csproj'
 if (-not (Test-Path -LiteralPath $project)) { throw 'Pass the game repository root, not an installed standalone kit.' }
